@@ -3,9 +3,9 @@
 
 # Run all recipes
 {% if workshop_type == 'r' -%}
-run-all: install-deps format-all check-all build-all
+run-all: {{ 'update-quarto-theme' if for_rostools }} install-deps format-all check-all build-all
 {%- else -%}
-run-all: format-all check-all build-all
+run-all: {{ 'update-quarto-theme' if for_rostools }} format-all check-all build-all
 {%- endif %}
 
 # List all TODO items in the repository
