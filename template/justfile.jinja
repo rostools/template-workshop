@@ -3,9 +3,9 @@
 
 # Run all recipes
 {% if workshop_type == 'r' -%}
-run-all: {{ 'update-quarto-theme' if for_rostools }} install-deps format-all check-all build-all
+run-all: {{ 'update-quarto-theme' if for_rostools }} install-deps format-all check-all build-all format-md
 {%- else -%}
-run-all: {{ 'update-quarto-theme' if for_rostools }} format-all check-all build-all
+run-all: {{ 'update-quarto-theme' if for_rostools }} format-all check-all build-all format-md
 {%- endif %}
 
 # Run all formatters

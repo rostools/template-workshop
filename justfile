@@ -2,7 +2,7 @@
     just --list --unsorted
 
 # Run all build-related recipes in the justfile
-run-all: update-quarto-theme sync-template-files format-all check-all test-all build-all
+run-all: update-quarto-theme sync-template-files format-all check-all test-all build-all format-md
 
 # Format all format-related recipes
 format-all: format-md format-justfile
