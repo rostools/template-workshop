@@ -35,12 +35,11 @@ update-quarto-theme:
 
 # Update files in the template from the Copier parent folder
 sync-template-files:
-    cp .pre-commit-config.yaml .gitignore .editorconfig CODE_OF_CONDUCT.md 404.qmd template/
+    cp.gitignore .editorconfig CODE_OF_CONDUCT.md 404.qmd template/
     cp .config/typos.toml template/.config/
     mkdir -p template/tools
     cp tools/get-contributors.sh template/tools/
     cp .github/dependabot.yml .github/pull_request_template.md template/.github/
-    cp -r _extensions/* "template/{% if for_rostools %}_extensions{% endif %}"
     cp .vscode/json.code-snippets .vscode/extensions.json template/.vscode/
 
 # Check for spelling errors in files
