@@ -79,6 +79,7 @@ test-manual:
 # Clean up any leftover and temporary build files
 cleanup:
     rm -rf _temp
+    rm -rf .quarto _freeze/*
 
 # Re-build the README file from the Quarto version
 build-readme:

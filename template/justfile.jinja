@@ -113,3 +113,7 @@ update-from-template:
 # Reset repo changes to match the template
 reset-from-template:
     pixi run copier recopy --defaults
+
+# Clean up any leftover and temporary build files
+cleanup:
+    rm -rf .quarto _freeze/*
