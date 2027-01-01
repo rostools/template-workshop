@@ -41,7 +41,7 @@ update-quarto-theme:
 
 # Update files in the template from the Copier parent folder
 sync-template-files:
-    cp.gitignore .editorconfig CODE_OF_CONDUCT.md 404.qmd template/
+    cp .gitignore .editorconfig CODE_OF_CONDUCT.md 404.qmd template/
     cp .config/typos.toml template/.config/
     mkdir -p template/tools
     cp tools/get-contributors.sh template/tools/
