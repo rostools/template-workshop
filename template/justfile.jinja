@@ -8,6 +8,15 @@ run-all: {{ 'update-quarto-theme' if for_rostools }} install-deps format-all che
 run-all: {{ 'update-quarto-theme' if for_rostools }} format-all check-all build-all
 {%- endif %}
 
+# Run all formatters
+format-all: format-md {{ 'format-r' if workshop_type == 'r' }} format-justfile
+
+# Run all check recipes
+check-all: check-spelling check-urls {{ 'check-r' if workshop_type == 'r' }}
+
+# Run all build-related recipes
+build-all: build-citation build-contributors build-website build-readme
+
 # List all TODO items in the repository
 list-todos:
     # `-G` is a negation.
@@ -28,13 +37,12 @@ install-precommit:
 {% if workshop_type == "r" -%}
 # Install workshop's package dependencies
 install-deps:
-  #!/usr/bin/Rscript
-  pak::pak(ask = FALSE)
+    #!/usr/bin/Rscript
+    pak::pak(ask = FALSE)
 
 # Install development dependencies
 install-dev-deps:
-  uv tool install jarl-linter
-  uv tool install air-formatter
+    pixi global install jarl air
 {%- endif %}
 
 {% if for_rostools -%}
@@ -45,9 +53,6 @@ update-quarto-theme:
     # Soft link so Revealjs slides can use the extension.
     ln -nrsf _extensions/ slides/
 {%- endif %}
-
-# Run all formatters
-format-all: format-md {{ 'format-r' if workshop_type == 'r' }}
 
 # Format Markdown files
 format-md:
@@ -65,9 +70,6 @@ format-r:
     pixi run air format .
 {%- endif %}
 
-# Run all check recipes
-check-all: check-spelling check-urls {{ 'check-r' if workshop_type == 'r' }}
-
 # Check for spelling errors in files
 check-spelling:
     pixi run typos --config .config/typos.toml
@@ -82,16 +84,13 @@ check-r:
   pixi run jarl check .
 {%- endif %}
 
-# Run all build recipes
-build-all: build-contributors build-readme build-website
-
 # Re-build the README file from the Quarto version
 build-readme:
     pixi run quarto render README.qmd --to gfm
 
 # Generate a Quarto include file with the contributors
 build-contributors:
-  sh ./tools/get-contributors.sh {{ github_repo_spec }} > includes/_contributors.qmd
+    sh ./tools/get-contributors.sh {{ github_repo_spec }} > includes/_contributors.qmd
 
 # Generate the citation files
 build-citation:

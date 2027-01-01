@@ -2,7 +2,19 @@
     just --list --unsorted
 
 # Run all build-related recipes in the justfile
-run-all: update-quarto-theme sync-template-files check-all format-md test-all build-all
+run-all: update-quarto-theme sync-template-files format-all check-all test-all build-all
+
+# Format all format-related recipes
+format-all: format-md format-justfile
+
+# Run all check-related recipes
+check-all: check-spelling check-urls
+
+# Run all test-related recipes
+test-all: (test "true" "general") (test "false" "general") (test "true" "r") (test "false" "r")
+
+# Run all build-related recipes
+build-all: build-citation build-contributors build-website build-readme
 
 # List all TODO items in the repository
 list-todos:
@@ -50,8 +62,9 @@ format-md:
     pixi run rumdl fmt --silent
     pixi run panache format . --quiet
 
-# Run all check-related recipes
-check-all: check-spelling check-urls
+# Formats the justfile
+format-justfile:
+    just --fmt
 
 # Test template creation with specific parameters: `for_rostools` and `type`
 test for_rostools="true" type="r":
@@ -62,9 +75,6 @@ test-manual:
     mkdir -p _temp/manual
     rm -rf _temp/manual/test-template
     pixi run copier copy -r HEAD . _temp/manual/test-template
-
-# Run all test-related recipes
-test-all: (test "true" "general") (test "false" "general") (test "true" "r") (test "false" "r")
 
 # Clean up any leftover and temporary build files
 cleanup:
@@ -91,9 +101,6 @@ build-website:
 # Preview the website with automatic reload on changes
 preview-website:
     pixi run quarto preview
-
-# Run all build-related recipes
-build-all: build-contributors build-website build-readme
 
 # Check for and apply updates from the template
 update-from-template:
