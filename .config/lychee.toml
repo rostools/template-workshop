@@ -1,6 +1,6 @@
 # Uncomment if needing more details
 # verbose = "info"
 require_https = true
-exclude = ["github\\.com", "zenodo\\.org"]
+exclude = ["github\\.com", "zenodo\\.org", "r-universe\\.dev"]
 extensions = ["md", "qmd", "jinja"]
 exclude_path = ["_badges.qmd", "CHANGELOG.md"]
