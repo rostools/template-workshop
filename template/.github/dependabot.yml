@@ -3,6 +3,12 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: quarterly
     commit-message:
       prefix: ci
+    groups:
+      # "any-actions" is an arbitrary name to the group.
+      any-actions:
+        patterns:
+          # Group all updates together.
+          - "*"
