@@ -1,1 +1,3 @@
-Brødbæk S.K., Johnston L.W., Mazhari-Jensen D.S. (2025). Template Workshop: An opinionated setup for making workshops as open educational resources DOI: 10.5281/zenodo.16979956 URL: https://template-workshop.rostools.org
+Brødbæk S.K., Johnston L.W., Mazhari-Jensen D.S. (2025). Template Workshop: An
+opinionated setup for making workshops as open educational resources DOI:
+10.5281/zenodo.16979956 URL: https://template-workshop.rostools.org
