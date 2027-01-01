@@ -50,6 +50,8 @@ jobs:
       {% if hosting_provider == 'netlify' -%}
       - name: Render and publish to Netlify
         uses: quarto-dev/quarto-actions/publish@8a96df13519ee81fd526f2dfca5962811136661b # v2.2.0
+        env:
+          QUARTO_PROFILE: deploy
         with:
           target: netlify
           # TODO: Confirm this token is available for the repo.
@@ -62,4 +64,5 @@ jobs:
           target: gh-pages
         env:
           GITHUB_TOKEN: {{ '${{ secrets.GITHUB_TOKEN }}' }}
+          QUARTO_PROFILE: deploy
       {%- endif %}
