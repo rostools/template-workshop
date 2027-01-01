@@ -1,6 +1,8 @@
 project:
   {% if for_rostools -%}
-  type: rostools-theme
+# TODO: Uncomment after adding the Quarto extension with `just update-quarto-theme`
+  # type: rostools-theme
+  type: book
   {%- else -%}
   type: book
   {%- endif %}
