@@ -1,1 +1,8 @@
-<!-- Will be overridden -->
+@misc{YourReferenceHere,
+author = {Brødbæk, Signe Kirk and Johnston, Luke William and Mazhari-Jensen, Daniel Skak},
+doi = {10.5281/zenodo.16979956},
+month = {8},
+title = {Template Workshop: An opinionated setup for making workshops as open educational resources},
+url = {https://template-workshop.rostools.org},
+year = {2025}
+}

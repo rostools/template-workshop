@@ -5,15 +5,14 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.16979956.svg)](https://doi.org/10.5281/zenodo.16979956)
 [![Copier](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/copier-org/copier/master/img/badge/badge-grayscale-inverted-border-teal.json?raw=true.svg)](https://github.com/copier-org/copier)
 [![GitHub
-License](https://img.shields.io/github/license/rostools/template-workshop.svg)](https://github.com/rostools/template-workshop/blob/main/LICENSE.md)
-[![GitHub
 Release](https://img.shields.io/github/v/release/rostools/template-workshop.svg)](https://github.com/rostools/template-workshop/releases/latest)
+[![GitHub
+License](https://img.shields.io/github/license/rostools/template-workshop.svg)](https://github.com/rostools/template-workshop/blob/main/LICENSE.md)
 [![Checks](https://github.com/rostools/template-workshop/actions/workflows/checks.yml/badge.svg)](https://github.com/rostools/template-workshop/actions/workflows/checks.yml)
 [![Build
 website](https://github.com/rostools/template-workshop/actions/workflows/build-website.yml/badge.svg)](https://github.com/rostools/template-workshop/actions/workflows/build-website.yml)
 [![CodeQL](https://github.com/rostools/template-workshop/actions/workflows/github-code-scanning/codeql/badge.svg?branch=main)](https://github.com/rostools/template-workshop/actions/workflows/github-code-scanning/codeql)
-[![pre-commit.ci
-status](https://results.pre-commit.ci/badge/github/rostools/template-workshop/main.svg)](https://results.pre-commit.ci/latest/github/rostools/template-workshop/main)
+[![pre-commit](https://github.com/rostools/template-workshop/actions/workflows/autofix.yml/badge.svg)](https://github.com/rostools/template-workshop/actions/workflows/autofix.yml)
 [![lifecycle](https://lifecycle.r-lib.org/articles/figures/lifecycle-experimental.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![Project Status: Active – The project has reached a stable, usable
 state and is being actively
@@ -84,11 +83,13 @@ https://template-workshop.rostools.org
 
 Or as a BibTeX entry:
 
-    @misc{YourReferenceHere,
-    author = {Brødbæk, Signe Kirk and Johnston, Luke William and Mazhari-Jensen, Daniel Skak},
-    doi = {10.5281/zenodo.16979956},
-    month = {8},
-    title = {Template Workshop: An opinionated setup for making workshops as open educational resources},
-    url = {https://template-workshop.rostools.org},
-    year = {2025}
-    }
+``` bibtex
+@misc{YourReferenceHere,
+author = {Brødbæk, Signe Kirk and Johnston, Luke William and Mazhari-Jensen, Daniel Skak},
+doi = {10.5281/zenodo.16979956},
+month = {8},
+title = {Template Workshop: An opinionated setup for making workshops as open educational resources},
+url = {https://template-workshop.rostools.org},
+year = {2025}
+}
+```
