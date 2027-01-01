@@ -25,6 +25,9 @@ _temp/
 /docs/.quarto/
 **/*.quarto_ipynb
 .vdoc*.r
+*_files/
+site_libs/
+_freeze/
 
 # Website generation
 _site
@@ -32,5 +35,7 @@ _book
 public
 site
 slides/*.html
-_freeze
-*_files
+
+# Cache folders
+*_cache/
+
