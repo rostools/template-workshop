@@ -188,12 +188,12 @@ feel comfortable enough with them.
 
 ### Setting up pre-commit hooks
 
-[Pre-commit hooks](https://pre-commit.com/) are scripts that run when committing
-changes to a Git repository. They are incredibly useful for enforcing coding
-standards and catching errors or issues early. The `justfile` contains a
-`install-precommit` recipe that sets up the pre-commit hooks for your workshop.
-Run it by opening a terminal within the workshop directory and running the
-following command:
+Pre-commit hooks are scripts that run when committing changes to a Git
+repository. They are incredibly useful for enforcing coding standards and
+catching errors early. The `justfile` contains a `install-precommit` recipe that
+sets up the [prek](https://prek.j178.dev) pre-commit hooks for your project. Run
+it by opening a terminal within the project directory and running the following
+command:
 
 ```bash {filename="Terminal"}
 just install-precommit
@@ -202,12 +202,11 @@ just install-precommit
 This sets up the pre-commit hooks to run standard checks on your repository
 whenever you commit files to the history. Using pre-commit hooks as part of your
 workflow is even better if you connect the continuous integration service to
-your repository. Go to the [pre-commit.ci](https://pre-commit.ci/) website and
-follow the instructions there to connect your repository to the service. This
-will run the pre-commit hooks on every commit you push to the repository,
-including pull requests, which will ensure that the code is checked for basic
-issues. It will also keep the pre-commit hooks updated by creating a pull
-request whenever newer versions of the hooks are available.
+your repository. That way it can run on pull requests. Install the
+[autofix.ci](https://autofix.ci/setup) GitHub App and select the repository to
+connect to. This will run the pre-commit hooks on every commit you push to the
+repository, including pull requests, which will ensure that the code is checked
+for basic issues.
 
 ### Auto-releasing to Zenodo
 

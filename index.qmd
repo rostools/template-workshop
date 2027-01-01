@@ -21,7 +21,7 @@ within rostools. These are the features for the general workshops:
   mistakes.
 - Uses a [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) license for
   the workshop content.
-- Run checks with with [pre-commit](https://pre-commit.com/) hooks to ensure
+- Run checks with [prek pre-commit](https://prek.j178.dev) hooks to ensure
   consistent formatting and style across the project. It includes checks for
   credentials, typos, and file formatting.
 - Includes [GitHub Actions](https://docs.github.com/en/actions) for continuous

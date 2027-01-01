@@ -77,8 +77,6 @@ as explains a bit more about them and what they are used for.
   about the project, such as the titles and GitHub names.
 - `.gitignore`: This ignore file tells Git which files to not track. Unless you
   know what you are doing, it's best to not touch this file.
-- `.pre-commit-config.yaml`: [Pre-commit](https://pre-commit.com/) configuration
-  file for managing and running checks before each commit.
 - `.config/`: Contains configuration files for various tools used in the
   project, such as:
   - `typos.toml`: [typos](https://github.com/crate-ci/typos) spell checker
@@ -103,3 +101,5 @@ as explains a bit more about them and what they are used for.
   scripting project tasks.
 - `CHANGELOG.md`: Changelog file for tracking changes in the project.
 - `CONTRIBUTING.md`: Guidelines for contributing to the project.
+- `prek.toml`: [Prek pre-commit hook](https://prek.j178.dev) configuration file
+  for managing and running checks before each commit.

@@ -19,12 +19,11 @@ list-todos:
   --exclude=copier.yaml \
   "TODO" .
 
-# Install or update the pre-commit hooks
+# Install or update the prek pre-commit hooks
 install-precommit:
-  # Install pre-commit hooks
-  uvx pre-commit install
-  uvx pre-commit run --all-files
-  uvx pre-commit autoupdate
+    pixi run prek install
+    pixi run prek run --all-files
+    pixi run prek update
 
 {% if workshop_type == "r" -%}
 # Install workshop's package dependencies

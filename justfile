@@ -23,11 +23,11 @@ list-todos:
     --exclude=json.code-snippets \
     "TODO" .
 
-# Install the pre-commit hooks
+# Install or update the prek pre-commit hooks
 install-precommit:
-    uvx pre-commit install
-    uvx pre-commit run --all-files
-    uvx pre-commit autoupdate
+    pixi run prek install
+    pixi run prek run --all-files
+    pixi run prek update
 
 # Update (or add if not present) the Quarto rostools-theme extension
 update-quarto-theme:
