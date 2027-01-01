@@ -13,13 +13,94 @@ to be able to automatically create these releases, which uses
 Cliff](https://decisions.seedcase-project.org/why-changelog-with-git-cliff/) to
 generate the changelog based on the commit messages.
 
-Because releases are created based on commit messages, a new release is created
-quite often---sometimes several times in a day. This also means that any
-individual release will not have many changes within it. Below is a list of the
-releases we've made so far, along with what was changed within each release.
+While releases could be created based on commit messages at any time interval,
+even automatically whenever a pull request is merged, we instead manually
+trigger releases. This gives us control over when we feel enough has changed or
+after a focused period of work where we decide to release any changes.
 
-Commits from bots, like `dependabot` or `pre-commit-ci`, are not included in the
-changelog.
+Below is a list of the releases we've made so far, along with what was changed
+within each release. Commits from bots, like `dependabot`, are not included in
+the changelog.
+
+## [0.16.0](https://github.com/rostools/template-workshop/compare/0.15.0..0.16.0) - 2027-01-01
+
+### ✨ Features
+
+- Timeout Quarto workflow at 20 minutes
+  ([6502dc9](https://github.com/rostools/template-workshop/commit/6502dc94e72aecd304dbd1331ade563aaf89adbf))
+- Ignore more auto-generated Quarto files
+  ([2693621](https://github.com/rostools/template-workshop/commit/2693621464b12228b287ad30bb5b3001eda8ac9b))
+- Include Quarto theme updatee recipe in `run-all`
+  ([dc6324b](https://github.com/rostools/template-workshop/commit/dc6324b42560f631a12ff8d02ce4cdf12a40dfc7))
+- Use Pixi rather than uv for dependency management
+  ([92bbc2c](https://github.com/rostools/template-workshop/commit/92bbc2ceaa2f299b7e14373158ad3b2d01e5dffa))
+- Use a dev vs deploy Quarto profile
+  [#73](https://github.com/rostools/template-workshop/pull/73)
+  ([68c64ef](https://github.com/rostools/template-workshop/commit/68c64ef1fc07300fca3257727068af9716e56379))
+
+### 🐛 Fixes
+
+- Correct links and text of program install tasks
+  ([c94cd4b](https://github.com/rostools/template-workshop/commit/c94cd4b395482c0e690aa3e8a902719256304ee4))
+- Comment out `rostools-theme` to run without it
+  ([94099ad](https://github.com/rostools/template-workshop/commit/94099ad70f4baaa81b917d195a33566d3667210c))
+- Ignore checking Zenodo URLs
+  ([8932422](https://github.com/rostools/template-workshop/commit/89324227be12d9f46ee1144f3638b520dbd6f6ae))
+- Format Markdown at end of `run-all`
+  ([7ffd759](https://github.com/rostools/template-workshop/commit/7ffd759eca593af9d2cb8e4046eb16ef10ad966a))
+
+### ♻️ Refactor
+
+- Switch to using prek for pre-commit
+  ([06f5f6c](https://github.com/rostools/template-workshop/commit/06f5f6c705422da5aa528b5e0b144c1c1acc21c2))
+- Remove auto-included `rostools-theme`, add manually
+  ([664c9b8](https://github.com/rostools/template-workshop/commit/664c9b8b8a7d8e2867cc72eb73e4a74c447ac354))
+- Include release files, with TODO to delete if needed
+  ([4224737](https://github.com/rostools/template-workshop/commit/422473728dc3d5942c88cf84dd0b9fde08b7aee3))
+- Switch to quarterly and grouped Dependabot
+  ([32f93a4](https://github.com/rostools/template-workshop/commit/32f93a4da2390186aba0f2e0700215859306d66d))
+- Remove use of gitmojis in VS Code settings
+  ([6dcded5](https://github.com/rostools/template-workshop/commit/6dcded509f46dfabed38285018c63cf59e5d083a))
+- Remove "star us" callout block
+  ([661536d](https://github.com/rostools/template-workshop/commit/661536db600b62702fc49aac4dc080da860748fa))
+- Improve formatting of generated CHANGELOG
+  ([e476c50](https://github.com/rostools/template-workshop/commit/e476c508ccd717335f0ae27d37cf565f557f153e))
+- Split out citation info into `includes/`
+  ([087151e](https://github.com/rostools/template-workshop/commit/087151e626f0016e8e4a9c5444b3fe6d1c773544))
+- Reformat and reorganise justfile
+  ([31aa48f](https://github.com/rostools/template-workshop/commit/31aa48f1335bb9353dea79a8683719e64a72b471))
+- Ignore URL checking of `r-universe.dev`
+  ([c90fa62](https://github.com/rostools/template-workshop/commit/c90fa628880f4a29db1bf744f6fdd7061a4e6f57))
+- Update pre-commit versions
+  ([a7ca3c4](https://github.com/rostools/template-workshop/commit/a7ca3c469092a83531278bb5595851e08ea8585c))
+
+### 📝 Documentation
+
+- Update LICENSE year
+  ([53e6a3c](https://github.com/rostools/template-workshop/commit/53e6a3c04786e4d68e3e9a1df9886d67cfb51567))
+- Switch order of license badge
+  ([a00f18b](https://github.com/rostools/template-workshop/commit/a00f18b67740653759baa2c0d4568b695b9b8caa))
+- Edit README during proofreading
+  ([31437e3](https://github.com/rostools/template-workshop/commit/31437e3b2ab6dd39f89ee3084bfb2eed44f72483))
+- Rebuild README
+  ([cc462f8](https://github.com/rostools/template-workshop/commit/cc462f897105dbe0fb145b0cc07f49319b3d7c3c))
+
+### 💄 Styling
+
+- Update Quarto theme
+  ([dd3ad18](https://github.com/rostools/template-workshop/commit/dd3ad18e4642f0108eef2fe41970b92369643e28))
+- Reformat Markdown files
+  ([97c5291](https://github.com/rostools/template-workshop/commit/97c5291eb38de0a6cfae7680574daa04942195c5))
+
+### 👷 CI/CD
+
+- Fix to only check commits since last tag
+  ([0fc8396](https://github.com/rostools/template-workshop/commit/0fc839643dd66fba5eadb5e9b48afc51cdc9c59e))
+
+### 👩‍💻 Miscellaneous
+
+- Fix justfile recipe typo
+  ([bf315e7](https://github.com/rostools/template-workshop/commit/bf315e77d74c6e9e0e4448adf5f497ce91272ed3))
 
 ## [0.15.0](https://github.com/rostools/template-workshop/compare/0.14.3..0.15.0) - 2026-10-27
 
