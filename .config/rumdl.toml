@@ -7,8 +7,9 @@ exclude = [
   "**/README.md",
   # This has its own structure
   "**/LICENSE.md",
-  # `_badges.qmd` gets mangled by rumdl
+  # These get mangled by rumdl
   "**/_badges.qmd",
+  "**/_bibtex-citation.qmd",
   # Changelog has it's own (auto-generated) structure, ignore it.
   "CHANGELOG.md",
 ]

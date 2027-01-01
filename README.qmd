@@ -2,7 +2,6 @@
 format: gfm
 execute:
   echo: false
-jupyter: python3
 metadata-files:
   - _metadata.yml
 ---
@@ -60,14 +59,10 @@ workshops (also as open educational resources) that are related in some way to
 doing reproducible and open science. If you use this template in your work,
 please cite it as follows:
 
-```{python}
-#| output: asis
-
-!uvx --quiet cffconvert --format apalike
-```
+{{< include docs/includes/_apa-citation.qmd >}}
 
 Or as a BibTeX entry:
 
-```{python}
-!uvx --quiet cffconvert --format bibtex
+```bibtex
+{{< include docs/includes/_bibtex-citation.qmd >}}
 ```

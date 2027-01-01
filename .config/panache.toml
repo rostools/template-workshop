@@ -1,10 +1,10 @@
 flavor = "quarto"
-extend-exclude = [".github/", "README.md"]
+extend-exclude = [".github/", "README.md", "_bibtex-citation.qmd"]
 extend-include = [
   "*.md\\{% endif %\\}.jinja",
   "*.qmd\\{% endif %\\}.jinja",
-  "*.md.jinja",
   "*.qmd.jinja",
+  "*.md.jinja",
 ]
 
 [format]

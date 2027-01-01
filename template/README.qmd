@@ -73,6 +73,10 @@ project, you agree to abide by its terms.
 
 This project is licensed under the [CC-BY-4.0 License](LICENSE.md).
 
+## Changelog
+
+For a list of changes, see our [changelog](CHANGELOG.md) page.
+
 ## Re-use
 
 The workshop is largely designed to be taught in the order given, as each
@@ -84,18 +88,17 @@ however, they are also good enough to use on their own too.
 To help with general admin tasks of running the workshop, there is the
 [samwise](https://github.com/rostools/samwise) R package.
 
-## Changelog
-
-For a list of changes, see our [changelog](CHANGELOG.md) page.
-
 ::: content-hidden
-### How to cite the material
+### Citing
 
-Please cite the material as:
+If you use this workshop material in any other material, please cite it as
+follows:
 
-> TODO: Update when the workshop is published.
+{{< include docs/includes/_apa-citation.qmd >}}
 
-Or as BibTeX:
+Or as a BibTeX entry:
 
-TODO: Update when the workshop is published.
+```bibtex
+{{< include docs/includes/_bibtex-citation.qmd >}}
+```
 :::

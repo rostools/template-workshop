@@ -78,6 +78,12 @@ build-readme:
 build-contributors:
     sh ./tools/get-contributors.sh rostools/template-workshop > docs/includes/_contributors.qmd
 
+# Generate the citation files
+build-citation:
+    pixi run cffconvert --validate
+    pixi run cffconvert --format apalike --outfile docs/includes/_apa-citation.qmd
+    pixi run cffconvert --format bibtex --outfile docs/includes/_bibtex-citation.qmd
+
 # Build the website using Quarto
 build-website:
     pixi run quarto render
