@@ -1,16 +1,16 @@
-name: Release
+# TODO: Delete this file if you are not creating releases
+name: Release to GitHub
 
 on:
-  push:
-    branches:
-      - main
+  # Manually trigger, e.g. via `gh workflow run release-github.yml`
+  workflow_dispatch:
 
 # Limit token permissions for security
 permissions: read-all
 
 jobs:
   release:
-    if: "!startsWith(github.event.head_commit.message, 'build: 🔖 update version')"
+    if: "!startsWith(github.event.head_commit.message, 'build: update project version')"
     runs-on: ubuntu-latest
     # To generate releases, this job needs write access to the repository contents.
     permissions:
@@ -35,9 +35,9 @@ jobs:
         id: app-token
         with:
           # TODO: Confirm this is set up for the repo.
-          client-id: {{ "${{ vars.UPDATE_VERSION_APP_ID }}" }}
+          client-id: ${{ vars.UPDATE_VERSION_APP_ID }}
           # TODO: Confirm this is set up for the repo.
-          private-key: {{ "${{ secrets.UPDATE_VERSION_TOKEN }}" }}
+          private-key: ${{ secrets.UPDATE_VERSION_TOKEN }}
 
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -45,7 +45,7 @@ jobs:
           # Only need the last commit from the repo.
           fetch-depth: 0
           # Requires the token in order to push changes to the repo for the release.
-          token: {{ "${{ steps.app-token.outputs.token }}" }}
+          token: ${{ steps.app-token.outputs.token }}
 
       # Set this for the bot user who will make the release commit.
       - name: Set bot user
@@ -58,11 +58,9 @@ jobs:
         with:
           command: check
 
-      # Install uv to use git-cliff and rumdl
-      - name: Set up uv
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
-          enable-cache: true
+          pixi-version: v0.83.0
 
       - name: Check if there are releasable changes
         continue-on-error: true
@@ -83,11 +81,16 @@ jobs:
       - name: Create GitHub release
         if: steps.check_changes.outputs.has_changes == 'true'
         env:
-          GH_TOKEN: {{ '${{ secrets.GITHUB_TOKEN }}' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           version=$(cog get-version)
           # Remove logging from git-cliff.
-          RUST_LOG='none' uvx git-cliff --latest --output RELEASE_NOTES.md --strip all
+          RUST_LOG='none' pixi run git-cliff --latest --output RELEASE_NOTES.md --strip all
+          # Longer line-width to prevent wrapping
+          pixi run panache format \
+            RELEASE_NOTES.md \
+            --quiet \
+            --option line-width=1000
           gh release create "${version}" \
             --title "Release ${version}" \
             --notes-file RELEASE_NOTES.md

@@ -1,16 +1,15 @@
-name: Release
+name: Release to GitHub
 
 on:
-  push:
-    branches:
-      - main
+  # Manually trigger, e.g. via `gh workflow run release-github.yml`
+  workflow_dispatch:
 
 # Limit token permissions for security
 permissions: read-all
 
 jobs:
   release:
-    if: "!startsWith(github.event.head_commit.message, 'build: 🔖 update version')"
+    if: "!startsWith(github.event.head_commit.message, 'build: update project version')"
     runs-on: ubuntu-latest
     # To generate releases, this job needs write access to the repository contents.
     permissions:
@@ -24,21 +23,23 @@ jobs:
       # This is a useful security step to check for unexpected outbound calls from the runner,
       # which could indicate a compromised token or runner.
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@20cf305ff2072d973412fa9b1e3a4f227bda3c76 # v2.14.0
         with:
           egress-policy: audit
 
       # Using this security pattern for GitHub Apps is recommended by GitHub and ensures that
       # the token is only available for a short time and has limited permissions. Check out
       # <https://guidebook.seedcase-project.org/operations/security> for more details.
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      - uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
         id: app-token
         with:
+          # TODO: Confirm this is set up for the repo.
           client-id: ${{ vars.UPDATE_VERSION_APP_ID }}
+          # TODO: Confirm this is set up for the repo.
           private-key: ${{ secrets.UPDATE_VERSION_TOKEN }}
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           # Only need the last commit from the repo.
           fetch-depth: 0
@@ -52,16 +53,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Install Cocogitto
-        uses: cocogitto/cocogitto-action@52d0023b4396897f1815648e553db2ab8d782f3a # v4.2.0
+        uses: cocogitto/cocogitto-action@9a9fe03b31c47444290c0d7f9b1ee1b44ee13f20 # v4.1.0
         with:
           command: check
-          args: "--ignore-merge-commits"
 
-      # Install uv to use git-cliff and rumdl
-      - name: Set up uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
-          enable-cache: true
+          pixi-version: v0.83.0
 
       - name: Check if there are releasable changes
         continue-on-error: true
@@ -86,7 +84,12 @@ jobs:
         run: |
           version=$(cog get-version)
           # Remove logging from git-cliff.
-          RUST_LOG='none' uvx git-cliff --latest --output RELEASE_NOTES.md --strip all
+          RUST_LOG='none' pixi run git-cliff --latest --output RELEASE_NOTES.md --strip all
+          # Longer line-width to prevent wrapping
+          pixi run panache format \
+            RELEASE_NOTES.md \
+            --quiet \
+            --option line-width=1000
           gh release create "${version}" \
             --title "Release ${version}" \
             --notes-file RELEASE_NOTES.md
