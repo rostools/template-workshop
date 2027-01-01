@@ -55,6 +55,7 @@ jobs:
 
   check-website-build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       # This is a useful security step to check for unexpected outbound calls from the runner,
       # which could indicate a compromised token or runner.
