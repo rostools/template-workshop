@@ -43,7 +43,7 @@ The quickest and easiest way of putting your workshop on GitHub is to use the
 `gh` command line tool to upload the Git repository to GitHub:
 
 ```bash {filename="Terminal"}
-gh repo create --source=. --public --push USER/REPO
+pixi run gh repo create --source=. --public --push USER/REPO
 ```
 
 ::: callout-tip
@@ -76,7 +76,7 @@ instructions on how to set up GitHub Apps, secrets, and variables. Ideally the
 secrets and variables should be set up in the organization settings. The
 specific workflows in this template that require this additional setup are:
 
-- The workflow `.github/workflows/release.yml` requires the
+- The workflow `.github/workflows/release-github.yml` requires the
   [auto-release-token](https://github.com/apps/auto-release-token) GitHub App,
   which is specific to the Seedcase Project, as well as a creating a GitHub
   secret called `UPDATE_VERSION_TOKEN` and a variable called
@@ -177,7 +177,7 @@ Before you can host on GitHub Pages, you need to use Quarto to set things up for
 you, by running the following command:
 
 ```bash {filename="Terminal"}
-quarto publish github-pages
+pixi run quarto publish github-pages
 ```
 
 ## Optional

@@ -10,14 +10,14 @@ run-all: {{ 'update-quarto-theme' if for_rostools }} format-all check-all build-
 
 # List all TODO items in the repository
 list-todos:
-  grep -R -n \
-  --exclude-dir=.quarto \
-  --exclude-dir=_book \
-  --exclude-dir=_site \
-  --exclude-dir=.git \
-  --exclude=justfile \
-  --exclude=copier.yaml \
-  "TODO" .
+    # `-G` is a negation.
+    pixi run rg \
+      --hidden \
+      -G ".git/*" \
+      -G "json.code-snippets" \
+      -G "justfile" \
+      -G "CHANGELOG.md" \
+      TODO
 
 # Install or update the prek pre-commit hooks
 install-precommit:
@@ -40,9 +40,10 @@ install-dev-deps:
 {% if for_rostools -%}
 # Update the Quarto rostools-theme extension
 update-quarto-theme:
-  # Will also add if it isn't already installed.
-  quarto update rostools/rostools-theme --no-prompt
+    # Will also add if it isn't already installed.
+    pixi run quarto update rostools/rostools-theme --no-prompt
     # Soft link so Revealjs slides can use the extension.
+    ln -nrsf _extensions/ slides/
 {%- endif %}
 
 # Run all formatters
@@ -50,14 +51,18 @@ format-all: format-md {{ 'format-r' if workshop_type == 'r' }}
 
 # Format Markdown files
 format-md:
-  # Use both rumdl and panache, for different purposes
-  uvx rumdl fmt --silent
-  uvx --from panache-cli panache format . --quiet
+    # Use both rumdl and panache, for different purposes
+    pixi run rumdl fmt --silent
+    pixi run panache format . --quiet
+
+# Formats the justfile
+format-justfile:
+    just --fmt
 
 {% if workshop_type == "r" -%}
 # Format R code
 format-r:
-  uvx --from air-formatter air format .
+    pixi run air format .
 {%- endif %}
 
 # Run all check recipes
@@ -65,16 +70,16 @@ check-all: check-spelling check-urls {{ 'check-r' if workshop_type == 'r' }}
 
 # Check for spelling errors in files
 check-spelling:
-  uvx typos --config .config/typos.toml
+    pixi run typos --config .config/typos.toml
 
 # Check that URLs work
 check-urls:
-    lychee . --config .config/lychee.toml
+    pixi run lychee . --config .config/lychee.toml
 
 {% if workshop_type == "r" -%}
 # Lint R code for any potential issues
 check-r:
-  uvx --from jarl-linter jarl check .
+  pixi run jarl check .
 {%- endif %}
 
 # Run all build recipes
@@ -82,24 +87,25 @@ build-all: build-contributors build-readme build-website
 
 # Re-build the README file from the Quarto version
 build-readme:
-  uvx --from quarto quarto render README.qmd --to gfm
+    pixi run quarto render README.qmd --to gfm
 
 # Generate a Quarto include file with the contributors
 build-contributors:
   sh ./tools/get-contributors.sh {{ github_repo_spec }} > includes/_contributors.qmd
 
-# Build Quarto website
+# Build the website using Quarto
 build-website:
-  quarto render
+    pixi run quarto render
 
 # Preview the website with automatic reload on changes
 preview-website:
-  quarto preview
+    pixi run quarto preview
 
 # Check for and apply updates from the template
 update-from-template:
-  uvx copier update --defaults
+    pixi run copier update --defaults
 
 # Reset repo changes to match the template
 reset-from-template:
-  uvx copier recopy --defaults
+    pixi run copier recopy --defaults
+

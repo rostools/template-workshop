@@ -6,22 +6,16 @@ run-all: update-quarto-theme sync-template-files check-all format-md test-all bu
 
 # List all TODO items in the repository
 list-todos:
-    grep -R -n \
-    --exclude-dir=*_cache \
-    --exclude-dir=.git \
-    --exclude-dir=.quarto \
-    --exclude-dir=_book \
-    --exclude-dir=.rumdl_cache \
-    --exclude-dir=.vscode \
-    --exclude=CHANGELOG.md \
-    --exclude=justfile \
-    --exclude-dir=_site \
-    --exclude-dir=_temp \
-    --exclude-dir=template \
-    --exclude=copier.yaml \
-    --exclude=copier.yaml \
-    --exclude=json.code-snippets \
-    "TODO" .
+    # `-G` is a negation.
+    pixi run rg \
+      --hidden \
+      -G ".git/*" \
+      -G "json.code-snippets" \
+      -G "justfile" \
+      -G "template/*" \
+      -G "CHANGELOG.md" \
+      -G "copier.yaml" \
+      TODO
 
 # Install or update the prek pre-commit hooks
 install-precommit:
@@ -31,7 +25,7 @@ install-precommit:
 
 # Update (or add if not present) the Quarto rostools-theme extension
 update-quarto-theme:
-    quarto update rostools/rostools-theme --no-prompt
+    pixi run quarto update rostools/rostools-theme --no-prompt
 
 # Update files in the template from the Copier parent folder
 sync-template-files:
@@ -44,17 +38,17 @@ sync-template-files:
 
 # Check for spelling errors in files
 check-spelling:
-    uvx typos --config .config/typos.toml
+    pixi run typos --config .config/typos.toml
 
 # Check that URLs work
 check-urls:
-    lychee . --config .config/lychee.toml
+    pixi run lychee . --config .config/lychee.toml
 
 # Format Markdown files
 format-md:
     # Use both rumdl and panache, for different purposes
-    uvx rumdl fmt --silent
-    uvx --from panache-cli panache format . --quiet
+    pixi run rumdl fmt --silent
+    pixi run panache format . --quiet
 
 # Run all check-related recipes
 check-all: check-spelling check-urls
@@ -67,7 +61,7 @@ test for_rostools="true" type="r":
 test-manual:
     mkdir -p _temp/manual
     rm -rf _temp/manual/test-template
-    uvx copier copy -r HEAD . _temp/manual/test-template
+    pixi run copier copy -r HEAD . _temp/manual/test-template
 
 # Run all test-related recipes
 test-all: (test "true" "general") (test "false" "general") (test "true" "r") (test "false" "r")
@@ -78,7 +72,7 @@ cleanup:
 
 # Re-build the README file from the Quarto version
 build-readme:
-    uvx --from quarto quarto render README.qmd --to gfm
+    pixi run quarto render README.qmd --to gfm
 
 # Generate a Quarto include file with the contributors
 build-contributors:
@@ -86,19 +80,19 @@ build-contributors:
 
 # Build the website using Quarto
 build-website:
-    quarto render
+    pixi run quarto render
 
 # Preview the website with automatic reload on changes
 preview-website:
-    quarto preview
+    pixi run quarto preview
 
 # Run all build-related recipes
 build-all: build-contributors build-website build-readme
 
 # Check for and apply updates from the template
 update-from-template:
-    uvx copier update --defaults
+    pixi run copier update --defaults
 
 # Reset repo changes to match the template
 reset-from-template:
-    uvx copier recopy --defaults
+    pixi run copier recopy --defaults

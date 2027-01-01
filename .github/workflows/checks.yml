@@ -18,13 +18,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Set up uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e # v0.11.3
         with:
-          enable-cache: true
-
-      - name: Install justfile
-        run: uv tool install rust-just
+          pixi-version: v0.83.0
 
       # Set this user so that the checks create Git commits.
       - name: Set bot user
@@ -33,7 +29,7 @@ jobs:
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Check template creation
-        run: just test-all
+        run: pixi run just test-all
 
   check-typos:
     runs-on: ubuntu-latest

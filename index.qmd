@@ -31,8 +31,8 @@ within rostools. These are the features for the general workshops:
   GitHub Pages if you prefer to host it there.
 - Includes an [EditorConfig](https://editorconfig.org/) file to ensure
   consistent formatting across different editors.
-- High level, system and program management with
-  [uv](https://decisions.seedcase-project.org/why-uv/).
+- High level, system and software management with
+  [Pixi](https://pixi.prefix.dev/latest/).
 - Pull Request template for easy creation of new Pull Requests.
 - [VS Code](https://code.visualstudio.com/) settings commonly used by
   contributors working in VS Code.

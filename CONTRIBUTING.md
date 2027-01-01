@@ -1,31 +1,32 @@
 # Contributing
 
-## :bug: Issues and bugs
+## Issues and bugs
 
 The easiest way to contribute is to report issues or bugs that you might find
 while using template-workshop. You can do this by creating a new issue on our
 GitHub repository.
 
-## :pencil2: Adding or modifying content
+## Adding or modifying content
 
 If you would like to contribute content, please check out our
 [guide](https://guides.rostools.org/contributing) for more specific details on
 how we work and develop. It is a regularly evolving document, so is at various
 states of completion.
 
-To contribute to `template-workshop`, you first need to install
-[uv](https://docs.astral.sh/uv/) and
-[justfile](https://just.systems/man/en/packages.html). We use uv and justfile to
-manage our project, such as to run checks and test the template. Both the uv and
-justfile websites have a more detailed guide on using uv, but below are some
-simple instructions to get you started.
+To contribute to `template-workshop`, you first need to [install
+Pixi](https://pixi.prefix.dev/latest/installation/). We use Pixi to manage the
+software dependencies of the project. With Pixi you'd install
+[justfile](https://just.systems), which we use to manage our project, such as to
+run checks and test the template. Both the Pixi and justfile websites have a
+more detailed guide on using Pixi, but below are some simple instructions to get
+you started.
 
 It's easiest to first [install
-uv](https://docs.astral.sh/uv/getting-started/installation/) and then install
-justfile with uv. Once you've installed uv, install justfile by running:
+Pixi](https://pixi.prefix.dev/latest/installation/) and then install justfile
+with Pixi. Once you've installed Pixi, install justfile by running:
 
 ```bash
-uv tool install rust-just
+pixi global install just
 ```
 
 We keep all our development workflows in the `justfile`, so you can explore it
@@ -58,7 +59,16 @@ pull request title to follow that format. That's because we use squash merges
 when merging pull requests, so all other commits in the pull request will be
 squashed into one commit.
 
-## :file_folder: Explanation of files and folders
+Creating a new release is done manually by directly triggering the
+`.github/workflow/release-github.yml` workflow. This is done easily with the
+[`gh`](https://cli.github.com) CLI while in the project's working directory
+(through Pixi):
+
+```bash
+pixi run gh workflow run release-github.yml
+```
+
+## Explanation of files and folders
 
 This list describes the default files that are included in the template as well
 as explains a bit more about them and what they are used for.
@@ -68,7 +78,7 @@ as explains a bit more about them and what they are used for.
 - `.github/`: Contains GitHub-specific files, such as issue and pull request
   templates, workflows,
   [dependabot](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/dependabot-quickstart-guide)
-  configuration, pull request templates, and a
+  configuration, and a
   [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)
   file.
 - `_quarto.yml`: Quarto configuration file for the website, including settings
@@ -93,6 +103,8 @@ as explains a bit more about them and what they are used for.
 - `.editorconfig`: Editor configuration file for
   [EditorConfig](https://editorconfig.org/) to maintain consistent coding styles
   across different editors and IDEs.
+- `pixi.toml` and `pixi.lock`: These are [Pixi](https://pixi.prefix.dev/latest/)
+  configuration files that track what packages the project uses.
 - `CITATION.cff`: Structured citation metadata for your project when archived on
   [Zenodo](https://zenodo.org/) and used by GitHub to display the citation
   information on the repository page. This is used to add the metadata to Zenodo

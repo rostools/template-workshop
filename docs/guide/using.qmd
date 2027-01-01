@@ -28,7 +28,7 @@ repository for the workshop. The name should be something short and meaningful,
 ideally lowercase, with `-` instead of spaces, and no special characters.
 
 ```bash {filename="Terminal"}
-uvx copier copy gh:rostools/template-workshop WORKSHOP-NAME
+copier copy gh:rostools/template-workshop WORKSHOP-NAME
 ```
 
 The `copy` command uses the template on GitHub (`gh:`) at the
@@ -50,7 +50,7 @@ Next, copy and paste the command below. The `.` means "use the template in the
 current directory":
 
 ```bash {filename="Terminal"}
-uvx copier copy gh:rostools/template-workshop .
+copier copy gh:rostools/template-workshop .
 ```
 
 See the comment above in the "Creating a new workshop" section about the naming
